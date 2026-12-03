@@ -18,7 +18,7 @@
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 
-  <!-- Babel Standalone untuk menjalankan JSX langsung di Browser -->
+  <!-- Babel Standalone -->
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <!-- Lucide Icons CDN -->
@@ -57,16 +57,14 @@
 
     // =========================================================================
     // [TEMPAT TEMPEL URL GOOGLE APPS SCRIPT ANDA]
-    // Tempelkan URL Web App Google Apps Script (berakhiran /exec) di bawah ini
-    // agar seluruh siswa & guru otomatis tersinkron dengan Spreadsheet Anda.
+    // Tempelkan URL Web App Google Apps Script (berakhiran /exec) di bawah ini:
     // =========================================================================
     const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx6HpEFMSrdDiVXI3VT1EKHPFVTiGn7Q2I-ALoEP9zFvUORzbK_Yo7kV3HQuaOi6JfJ/exec"; 
 
     // =========================================================================
     // KONFIGURASI CACHE & DATA BAWAAN (FALLBACK)
     // =========================================================================
-    const CACHE_KEY = "mbi_pai_sheet_cache_v1";
-    const API_URL_STORAGE_KEY = "mbi_pai_api_endpoint_v1";
+    const CACHE_KEY = "mbi_pai_sheet_cache_v2";
     const CACHE_TTL_MS = 10 * 60 * 1000; // Cache 10 menit
 
     const FALLBACK_IDENTITAS = {
@@ -157,96 +155,6 @@
         status: "aktif",
         tanggal_upload: "2026-11-25",
         pembuat: "Tim Kreatif MBI-PAI"
-      },
-      {
-        id_media: "MED-003",
-        judul_media: "Mengenal 10 Asmaul Husna & Artinya",
-        deskripsi: "Presentasi interaktif bergambar dengan kartu balik digital untuk menghafal dan meneladani sifat-sifat indah Allah SWT.",
-        kelas: "Kelas 3",
-        elemen_pai: "Akidah",
-        materi: "Asmaul Husna",
-        jenis_media: "Presentasi Interaktif",
-        thumbnail: "",
-        link_media: "https://www.youtube.com/results?search_query=asmaul+husna+anak+sd",
-        unggulan: "Ya",
-        status: "aktif",
-        tanggal_upload: "2026-11-22",
-        pembuat: "Tim Kreatif MBI-PAI"
-      },
-      {
-        id_media: "MED-004",
-        judul_media: "Kisah Keteladanan Nabi Muhammad SAW di Makkah",
-        deskripsi: "Buku digital bergambar penuh warna tentang kejujuran Nabi Muhammad SAW (Al-Amin) sejak masa remaja.",
-        kelas: "Kelas 4",
-        elemen_pai: "Sejarah Peradaban Islam",
-        materi: "Kisah Hijrah & Keteladanan Rasul",
-        jenis_media: "Buku Digital",
-        thumbnail: "",
-        link_media: "https://budi.kemdikbud.go.id/",
-        unggulan: "Ya",
-        status: "aktif",
-        tanggal_upload: "2026-11-20",
-        pembuat: "Tim Kreatif MBI-PAI"
-      },
-      {
-        id_media: "MED-005",
-        judul_media: "Kuis Cerdas Cermat Akhlak Terpuji & Toleransi",
-        deskripsi: "Kuis evaluasi interaktif berbatas waktu untuk menguji pemahaman siswa tentang indahnya saling menghargai perbedaan.",
-        kelas: "Kelas 5",
-        elemen_pai: "Akhlak",
-        materi: "Indahnya Saling Menghargai",
-        jenis_media: "Kuis dan Evaluasi",
-        thumbnail: "",
-        link_media: "https://quizizz.com/admin/search/akhlak%20terpuji%20sd",
-        unggulan: "Tidak",
-        status: "aktif",
-        tanggal_upload: "2026-11-18",
-        pembuat: "Tim Kreatif MBI-PAI"
-      },
-      {
-        id_media: "MED-006",
-        judul_media: "LKPD Digital: Hukum Bacaan Mim Sukun & Tajwid",
-        deskripsi: "Lembar Kerja Peserta Didik interaktif untuk mengelompokkan contoh bacaan Ikhfa Syafawi, Idgham Mimi, dan Izhar Syafawi.",
-        kelas: "Kelas 6",
-        elemen_pai: "Al-Qur'an Hadis",
-        materi: "Belajar Tajwid Al-Qur'an",
-        jenis_media: "LKPD Digital",
-        thumbnail: "",
-        link_media: "https://www.liveworksheets.com/",
-        unggulan: "Ya",
-        status: "aktif",
-        tanggal_upload: "2026-11-30",
-        pembuat: "Tim Kreatif MBI-PAI"
-      },
-      {
-        id_media: "MED-007",
-        judul_media: "Murottal & Terjemahan Juz Amma Ramah Anak",
-        deskripsi: "Media audio jernih dengan irama murattal perlahan untuk membantu siswa SD menghafal surat An-Naba sampai An-Nas.",
-        kelas: "Kelas 1",
-        elemen_pai: "Al-Qur'an Hadis",
-        materi: "Hafalan Surat Pendek",
-        jenis_media: "Media Audio",
-        thumbnail: "",
-        link_media: "https://quran.kemenag.go.id/",
-        unggulan: "Tidak",
-        status: "aktif",
-        tanggal_upload: "2026-11-15",
-        pembuat: "Tim Kreatif MBI-PAI"
-      },
-      {
-        id_media: "MED-008",
-        judul_media: "Video Pembelajaran: Hikmah Ibadah Zakat Fitrah",
-        deskripsi: "Penjelasan visual mengenai pengertian zakat fitrah, waktu pembayaran, dan golongan yang berhak menerima zakat.",
-        kelas: "Kelas 6",
-        elemen_pai: "Fikih",
-        materi: "Indahnya Berbagi dengan Zakat",
-        jenis_media: "Video Pembelajaran",
-        thumbnail: "",
-        link_media: "https://www.youtube.com/results?search_query=materi+zakat+fitrah+kelas+6+sd",
-        unggulan: "Tidak",
-        status: "aktif",
-        tanggal_upload: "2026-11-12",
-        pembuat: "Tim Kreatif MBI-PAI"
       }
     ];
 
@@ -271,7 +179,7 @@
     ];
 
     // =========================================================================
-    // KOMPONEN IKON LUCIDE RINGAN (TANPA DEPENDENCY BUNDLE)
+    // KOMPONEN IKON LUCIDE RINGAN
     // =========================================================================
     function Icon({ name, size = 20, className = "" }) {
       const ref = useRef(null);
@@ -292,10 +200,27 @@
     }
 
     // =========================================================================
-    // UTILITY & FETCHING GOOGLE SPREADSHEET
+    // UTILITY & AUTO-CONVERT LINK GAMBAR GOOGLE DRIVE
     // =========================================================================
     function normalizeText(val) {
       return String(val ?? "").trim();
+    }
+
+    function normalizeImageUrl(url) {
+      const cleaned = normalizeText(url);
+      if (!cleaned) return "";
+
+      // Otomatis ubah link Google Drive (/file/d/ID/view atau open?id=ID) menjadi direct image link
+      const driveFileMatch = cleaned.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveFileMatch && driveFileMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveFileMatch[1]}`; } const driveOpenMatch = cleaned.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/); if (driveOpenMatch && driveOpenMatch[1]) { return `https://lh3.googleusercontent.com/d/${driveOpenMatch[1]}`;
+      }
+      const driveUcMatch = cleaned.match(/drive\.google\.com\/uc\?.*id=([a-zA-Z0-9_-]+)/);
+      if (driveUcMatch && driveUcMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveUcMatch[1]}`; }  // Otomatis ubah link GitHub blob menjadi raw.githubusercontent.com jika user menyalin URL halaman GitHub const githubBlobMatch = cleaned.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/); if (githubBlobMatch) { return `https://raw.githubusercontent.com/${githubBlobMatch[1]}/${githubBlobMatch[2]}/${githubBlobMatch[3]}`;
+      }
+
+      return cleaned;
     }
 
     function isActiveStatus(status) {
@@ -311,15 +236,7 @@
     function normalizeKelas(kelas) {
       const raw = normalizeText(kelas);
       if (!raw) return "Semua Kelas";
-      if (/^[1-6]$/.test(raw)) return `Kelas ${raw}`;
-      return raw;
-    }
-
-    function safeUrl(url) {
-      const cleaned = normalizeText(url);
-      if (!cleaned) return "";
-      if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) return cleaned;
-      return `https://${cleaned}`;
+      if (/^[1-6]$/.test(raw)) return `Kelas ${raw}`; return raw; }  function safeUrl(url) { const cleaned = normalizeText(url); if (!cleaned) return ""; if (cleaned.startsWith("http://") \vert{}\vert{} cleaned.startsWith("https://")) return cleaned; return `https://${cleaned}`;
     }
 
     function getMediaTypeStyle(jenis) {
@@ -335,8 +252,8 @@
       return { bg: "bg-[#159B70]", text: "text-white", icon: "Sparkles", gradient: "from-[#159B70] to-[#087F5B]" };
     }
 
-    async function fetchSheetData(endpointUrl, forceRefresh = false) {
-      const urlToUse = normalizeText(endpointUrl) || normalizeText(DEFAULT_GOOGLE_SCRIPT_URL);
+    async function fetchSheetData(forceRefresh = false) {
+      const urlToUse = normalizeText(DEFAULT_GOOGLE_SCRIPT_URL);
 
       if (!forceRefresh) {
         try {
@@ -360,25 +277,14 @@
       }
 
       const response = await fetch(urlToUse, { method: "GET", redirect: "follow" });
-      if (!response.ok) throw new Error(`Gagal memuat spreadsheet (HTTP ${response.status})`);
-      const json = await response.json();
-
-      const rawMedia = Array.isArray(json.DATABASE_MEDIA) ? json.DATABASE_MEDIA : Array.isArray(json.media) ? json.media : [];
-      const rawKategori = Array.isArray(json.KATEGORI) ? json.KATEGORI : Array.isArray(json.kategori) ? json.kategori : [];
-      const rawIdentitasArr = Array.isArray(json.IDENTITAS) ? json.IDENTITAS : Array.isArray(json.identitas) ? json.identitas : [];
-      const rawIdentitasObj = json.IDENTITAS && !Array.isArray(json.IDENTITAS) ? json.IDENTITAS : rawIdentitasArr[0] || {};
-
-      const parsedMedia = rawMedia
-        .filter((row) => isActiveStatus(row.status) && normalizeText(row.judul_media))
-        .map((row, idx) => ({
-          id_media: normalizeText(row.id_media) || `ROW-${idx + 1}`,
+      if (!response.ok) throw new Error(`Gagal memuat spreadsheet (HTTP ${response.status})`); const json = await response.json();  const rawMedia = Array.isArray(json.DATABASE_MEDIA) ? json.DATABASE_MEDIA : Array.isArray(json.media) ? json.media : []; const rawKategori = Array.isArray(json.KATEGORI) ? json.KATEGORI : Array.isArray(json.kategori) ? json.kategori : []; const rawIdentitasArr = Array.isArray(json.IDENTITAS) ? json.IDENTITAS : Array.isArray(json.identitas) ? json.identitas : []; const rawIdentitasObj = json.IDENTITAS && !Array.isArray(json.IDENTITAS) ? json.IDENTITAS : rawIdentitasArr[0] \vert{}\vert{} {};  const parsedMedia = rawMedia .filter((row) => isActiveStatus(row.status) && normalizeText(row.judul_media)) .map((row, idx) => ({ id_media: normalizeText(row.id_media) \vert{}\vert{} `ROW-${idx + 1}`,
           judul_media: normalizeText(row.judul_media),
           deskripsi: normalizeText(row.deskripsi) || "Media pembelajaran interaktif Pendidikan Agama Islam untuk siswa SD.",
           kelas: normalizeKelas(row.kelas),
           elemen_pai: normalizeText(row.elemen_pai) || "Al-Qur'an Hadis",
           materi: normalizeText(row.materi) || "Materi PAI",
           jenis_media: normalizeText(row.jenis_media) || "Media Interaktif",
-          thumbnail: normalizeText(row.thumbnail),
+          thumbnail: normalizeImageUrl(row.thumbnail),
           link_media: safeUrl(row.link_media),
           unggulan: normalizeText(row.unggulan),
           status: normalizeText(row.status) || "aktif",
@@ -390,52 +296,8 @@
         ? rawKategori
             .filter((k) => isActiveStatus(k.status) && normalizeText(k.nama_kategori))
             .map((k, idx) => ({
-              id: normalizeText(k.id) || `kat-${idx + 1}`,
-              nama_kategori: normalizeText(k.nama_kategori),
-              deskripsi: normalizeText(k.deskripsi) || "Kumpulan media pembelajaran interaktif PAI.",
-              gambar: normalizeText(k.gambar),
-              warna: normalizeText(k.warna) || "#159B70",
-              urutan: Number(k.urutan) || idx + 1,
-              status: "aktif"
-            }))
-            .sort((a, b) => a.urutan - b.urutan)
-        : FALLBACK_KATEGORI;
-
-      const parsedIdentitas = {
-        nama_website: normalizeText(rawIdentitasObj.nama_website) || FALLBACK_IDENTITAS.nama_website,
-        slogan: normalizeText(rawIdentitasObj.slogan) || FALLBACK_IDENTITAS.slogan,
-        deskripsi: normalizeText(rawIdentitasObj.deskripsi) || FALLBACK_IDENTITAS.deskripsi,
-        logo: normalizeText(rawIdentitasObj.logo),
-        maskot: normalizeText(rawIdentitasObj.maskot),
-        nama_pengelola: normalizeText(rawIdentitasObj.nama_pengelola) || FALLBACK_IDENTITAS.nama_pengelola,
-        copyright: normalizeText(rawIdentitasObj.copyright) || FALLBACK_IDENTITAS.copyright
-      };
-
-      const resultData = {
-        media: parsedMedia.length > 0 ? parsedMedia : FALLBACK_MEDIA,
-        kategori: parsedKategori,
-        identitas: parsedIdentitas,
-        source: "spreadsheet"
-      };
-
-      try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify({ url: urlToUse, timestamp: Date.now(), data: resultData }));
-      } catch (e) {}
-
-      return resultData;
-    }
-
-    // =========================================================================
-    // LOGO & MASKOT 3D BURUNG HUDHUD
-    // =========================================================================
-    function MbiPaiLogo({ logoUrl, size = "md" }) {
-      const iconSize = size === "lg" ? "w-14 h-14" : "w-11 h-11";
-      const textSize = size === "lg" ? "text-3xl" : "text-2xl";
-
-      return (
-        <div className="inline-flex items-center gap-3 select-none">
-          {logoUrl ? (
-            <img src={logoUrl} alt="Logo MBI-PAI" className={`${iconSize} rounded-2xl object-contain bg-white p-1 shadow-md`} />
+              id: normalizeText(k.id) || `kat-${idx + 1}`, nama_kategori: normalizeText(k.nama_kategori), deskripsi: normalizeText(k.deskripsi) \vert{}\vert{} "Kumpulan media pembelajaran interaktif PAI.", gambar: normalizeImageUrl(k.gambar), warna: normalizeText(k.warna) \vert{}\vert{} "#159B70", urutan: Number(k.urutan) \vert{}\vert{} idx + 1, status: "aktif" })) .sort((a, b) => a.urutan - b.urutan) : FALLBACK_KATEGORI;  const parsedIdentitas = { nama_website: normalizeText(rawIdentitasObj.nama_website) \vert{}\vert{} FALLBACK_IDENTITAS.nama_website, slogan: normalizeText(rawIdentitasObj.slogan) \vert{}\vert{} FALLBACK_IDENTITAS.slogan, deskripsi: normalizeText(rawIdentitasObj.deskripsi) \vert{}\vert{} FALLBACK_IDENTITAS.deskripsi, logo: normalizeImageUrl(rawIdentitasObj.logo), maskot: normalizeImageUrl(rawIdentitasObj.maskot), nama_pengelola: normalizeText(rawIdentitasObj.nama_pengelola) \vert{}\vert{} FALLBACK_IDENTITAS.nama_pengelola, copyright: normalizeText(rawIdentitasObj.copyright) \vert{}\vert{} FALLBACK_IDENTITAS.copyright };  const resultData = { media: parsedMedia.length > 0 ? parsedMedia : FALLBACK_MEDIA, kategori: parsedKategori, identitas: parsedIdentitas, source: "spreadsheet" };  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ url: urlToUse, timestamp: Date.now(), data: resultData })); } catch (e) {}  return resultData; }  // ========================================================================= // LOGO & MASKOT 3D BURUNG HUDHUD (DENGAN LATAR TAMAN BELAJAR ISLAMI) // ========================================================================= function MbiPaiLogo({ logoUrl, size = "md" }) { const [logoErr, setLogoErr] = useState(false); useEffect(() => { setLogoErr(false); }, [logoUrl]);  const iconSize = size === "lg" ? "w-14 h-14" : "w-11 h-11"; const textSize = size === "lg" ? "text-3xl" : "text-2xl";  return ( <div className="inline-flex items-center gap-3 select-none"> {logoUrl && !logoErr ? ( <img src={logoUrl} alt="Logo MBI-PAI" onError={() => setLogoErr(true)} className={`${iconSize} rounded-2xl object-contain bg-white p-1 shadow-md`}
+            />
           ) : (
             <div className={`${iconSize} rounded-2xl bg-gradient-to-br from-[#159B70] via-[#087F5B] to-[#065F46] p-1.5 shadow-lg border-2 border-[#FFD65A] flex items-center justify-center relative`}>
               <svg viewBox="0 0 64 64" className="w-full h-full" aria-hidden="true">
@@ -459,17 +321,81 @@
       );
     }
 
-    function HudhudMascot({ customMaskotUrl, variant = "hero" }) {
-      if (customMaskotUrl) {
+    function IslamicGardenBackdrop() {
+      return (
+        <svg
+          viewBox="0 0 500 480"
+          className="w-full h-auto pointer-events-none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="gardenHillBg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#38D9A9" />
+              <stop offset="100%" stopColor="#159B70" />
+            </linearGradient>
+          </defs>
+
+          {/* Siluet Kubah & Menara Masjid Taman Belajar Islami */}
+          <g opacity="0.22">
+            <path d="M55 370 L55 260 Q95 215 135 260 L135 370 Z" fill="#159B70" />
+            <rect x="42" y="210" width="12" height="160" rx="6" fill="#087F5B" />
+            <path d="M40 210 Q48 190 56 210 Z" fill="#FFD65A" />
+            <path d="M365 370 L365 260 Q405 215 445 260 L445 370 Z" fill="#159B70" />
+            <rect x="446" y="210" width="12" height="160" rx="6" fill="#087F5B" />
+            <path d="M444 210 Q452 190 460 210 Z" fill="#FFD65A" />
+          </g>
+
+          {/* Awan Ceria */}
+          <g fill="#FFFFFF" opacity="0.95">
+            <circle cx="88" cy="95" r="22" />
+            <circle cx="112" cy="88" r="28" />
+            <circle cx="138" cy="96" r="20" />
+            <rect x="85" y="96" width="56" height="20" rx="10" />
+          </g>
+          <g fill="#FFFFFF" opacity="0.9">
+            <circle cx="385" cy="82" r="18" />
+            <circle cx="406" cy="76" r="24" />
+            <circle cx="428" cy="84" r="17" />
+            <rect x="383" y="84" width="48" height="17" rx="8" />
+          </g>
+
+          {/* Bulan Sabit & Bintang */}
+          <path d="M425 135 A16 16 0 1 0 443 153 A13 13 0 1 1 425 135 Z" fill="#FFD65A" />
+          <polygon points="75,155 79,164 89,165 81,172 83,182 75,176 67,182 69,172 61,165 71,164" fill="#FFD65A" />
+          <polygon points="410,185 413,191 420,192 415,197 416,204 410,200 404,204 405,197 400,192 407,191" fill="#FF9166" />
+
+          {/* Bukit Hijau Tempat Berpijak */}
+          <ellipse cx="250" cy="418" rx="205" ry="44" fill="url(#gardenHillBg)" />
+          <ellipse cx="250" cy="410" rx="175" ry="26" fill="#63E6BE" opacity="0.45" />
+        </svg>
+      );
+    }
+
+    function HudhudMascot({ customMaskotUrl }) {
+      const [imgErr, setImgErr] = useState(false);
+      useEffect(() => { setImgErr(false); }, [customMaskotUrl]);
+
+      // Jika user mengisi gambar maskot kustom di Spreadsheet, tampilkan gambar tersebut di atas latar belakang Taman Islami
+      if (customMaskotUrl && !imgErr) {
         return (
-          <img
-            src={customMaskotUrl}
-            alt="Maskot Burung Hudhud MBI-PAI"
-            className="w-full max-w-md mx-auto drop-shadow-2xl animate-float object-contain"
-          />
+          <div className="relative w-full max-w-[460px] mx-auto select-none flex items-center justify-center">
+            <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-[#59BCEB]/30 via-[#FFD65A]/35 to-[#159B70]/25 blur-2xl" />
+            <div className="relative w-full">
+              <IslamicGardenBackdrop />
+              <div className="absolute inset-0 flex items-center justify-center pb-6">
+                <img
+                  src={customMaskotUrl}
+                  alt="Maskot Burung Hudhud MBI-PAI"
+                  onError={() => setImgErr(true)}
+                  className="w-[78%] max-h-[370px] mx-auto drop-shadow-2xl animate-float object-contain"
+                />
+              </div>
+            </div>
+          </div>
         );
       }
 
+      // Maskot bawaan lengkap
       return (
         <div className="relative w-full max-w-[460px] mx-auto select-none">
           <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-[#59BCEB]/30 via-[#FFD65A]/35 to-[#159B70]/25 blur-2xl" />
@@ -477,7 +403,7 @@
             viewBox="0 0 500 480"
             className="relative z-10 w-full h-auto drop-shadow-xl animate-float"
             role="img"
-            aria-label="Ilustrasi 3D Maskot Burung Hudhud MBI-PAI membawa buku dan pensil di taman belajar Islami"
+            aria-label="Ilustrasi 3D Maskot Burung Hudhud MBI-PAI"
           >
             <defs>
               <radialGradient id="hudhudBody" cx="35%" cy="30%" r="70%">
@@ -508,7 +434,6 @@
               </linearGradient>
             </defs>
 
-            {/* Taman Belajar Islami */}
             <g opacity="0.22">
               <path d="M55 370 L55 260 Q95 215 135 260 L135 370 Z" fill="#159B70" />
               <rect x="42" y="210" width="12" height="160" rx="6" fill="#087F5B" />
@@ -518,7 +443,6 @@
               <path d="M444 210 Q452 190 460 210 Z" fill="#FFD65A" />
             </g>
 
-            {/* Awan & Bintang */}
             <g fill="#FFFFFF" opacity="0.95">
               <circle cx="88" cy="95" r="22" />
               <circle cx="112" cy="88" r="28" />
@@ -535,11 +459,9 @@
             <polygon points="75,155 79,164 89,165 81,172 83,182 75,176 67,182 69,172 61,165 71,164" fill="#FFD65A" />
             <polygon points="410,185 413,191 420,192 415,197 416,204 410,200 404,204 405,197 400,192 407,191" fill="#FF9166" />
 
-            {/* Bukit Hijau */}
             <ellipse cx="250" cy="415" rx="205" ry="44" fill="url(#gardenHill)" />
             <ellipse cx="250" cy="408" rx="175" ry="26" fill="#63E6BE" opacity="0.45" />
 
-            {/* Ekor Hudhud */}
             <g transform="translate(150, 290) rotate(-18)">
               <rect x="0" y="0" width="24" height="82" rx="12" fill="url(#wingGrad)" />
               <rect x="0" y="34" width="24" height="18" fill="#FFFFFF" />
@@ -549,7 +471,6 @@
               <rect x="-24" y="34" width="24" height="18" fill="#FFFFFF" />
             </g>
 
-            {/* Jambul Mahkota Khas Hudhud */}
             <g>
               <g transform="translate(212, 118) rotate(-34)">
                 <rect x="-10" y="-68" width="20" height="72" rx="10" fill="url(#hudhudBody)" />
@@ -578,11 +499,9 @@
               </g>
             </g>
 
-            {/* Badan Hudhud */}
             <ellipse cx="250" cy="295" rx="84" ry="96" fill="url(#hudhudBody)" />
             <ellipse cx="250" cy="306" rx="64" ry="76" fill="url(#hudhudBelly)" />
 
-            {/* Baju Perisai Hijau bertuliskan PAI */}
             <g transform="translate(250, 305)">
               <path
                 d="M-54 -44 L54 -44 L54 6 C54 44 0 68 0 68 C0 68 -54 44 -54 6 Z"
@@ -590,13 +509,6 @@
                 stroke="url(#goldTrim)"
                 strokeWidth="6"
                 strokeLinejoin="round"
-              />
-              <path
-                d="M-43 -34 L43 -34 L43 4 C43 35 0 55 0 55 C0 55 -43 35 -43 4 Z"
-                fill="none"
-                stroke="#FFFFFF"
-                strokeOpacity="0.35"
-                strokeWidth="2"
               />
               <text
                 x="0"
@@ -613,7 +525,6 @@
               <polygon points="0,-24 3,-18 9,-17 4,-12 6,-6 0,-9 -6,-6 -4,-12 -9,-17 -3,-18" fill="#FFD65A" />
             </g>
 
-            {/* Sayap Kiri memegang Buku */}
             <g transform="translate(158, 255) rotate(-14)">
               <ellipse cx="0" cy="35" rx="28" ry="62" fill="url(#wingGrad)" />
               <path d="M-24 25 L24 25 L24 37 L-24 37 Z" fill="#FFFFFF" />
@@ -622,13 +533,8 @@
             <g transform="translate(118, 285) rotate(-10)">
               <rect x="0" y="0" width="64" height="50" rx="8" fill="#59BCEB" stroke="#FFFFFF" strokeWidth="3" />
               <path d="M32 4 L32 46" stroke="#FFFFFF" strokeWidth="3" />
-              <rect x="8" y="10" width="18" height="4" rx="2" fill="#FFFFFF" />
-              <rect x="8" y="19" width="14" height="4" rx="2" fill="#FFFFFF" />
-              <rect x="38" y="10" width="18" height="4" rx="2" fill="#FFD65A" />
-              <rect x="38" y="19" width="14" height="4" rx="2" fill="#FFFFFF" />
             </g>
 
-            {/* Sayap Kanan memegang Pensil Raksasa */}
             <g transform="translate(342, 255) rotate(14)">
               <ellipse cx="0" cy="35" rx="28" ry="62" fill="url(#wingGrad)" />
               <path d="M-24 25 L24 25 L24 37 L-24 37 Z" fill="#FFFFFF" />
@@ -638,15 +544,12 @@
               <rect x="0" y="18" width="18" height="92" rx="4" fill="#FFD65A" stroke="#D97706" strokeWidth="2" />
               <rect x="0" y="10" width="18" height="12" rx="3" fill="#FF9166" />
               <polygon points="0,110 18,110 9,130" fill="#FDE68A" />
-              <polygon points="6,123 12,123 9,130" fill="#1E293B" />
             </g>
 
-            {/* Kepala Hudhud */}
             <circle cx="250" cy="178" r="66" fill="url(#hudhudBody)" />
             <ellipse cx="204" cy="194" rx="14" ry="9" fill="#FF7B7B" opacity="0.55" />
             <ellipse cx="296" cy="194" rx="14" ry="9" fill="#FF7B7B" opacity="0.55" />
 
-            {/* Mata Besar Ramah Anak */}
             <circle cx="224" cy="176" r="19" fill="#FFFFFF" />
             <circle cx="227" cy="176" r="11" fill="#1E293B" />
             <circle cx="231" cy="171" r="4.5" fill="#FFFFFF" />
@@ -655,11 +558,8 @@
             <circle cx="273" cy="176" r="11" fill="#1E293B" />
             <circle cx="277" cy="171" r="4.5" fill="#FFFFFF" />
 
-            {/* Paruh Ramping Khas Burung Hudhud */}
             <path d="M241 190 Q250 185 259 190 L253 236 Q250 241 247 236 Z" fill="#2B2640" />
-            <path d="M244 192 L250 192 L249 230 Z" fill="#524A75" opacity="0.6" />
 
-            {/* Ikat Kepala bertuliskan MBI */}
             <g transform="translate(250, 136)">
               <rect x="-64" y="-13" width="128" height="26" rx="13" fill="#087F5B" stroke="#FFD65A" strokeWidth="3" />
               <rect x="-34" y="-11" width="68" height="22" rx="8" fill="#FFFFFF" />
@@ -677,7 +577,6 @@
               </text>
             </g>
 
-            {/* Kaki */}
             <g stroke="#D97706" strokeWidth="6" strokeLinecap="round">
               <line x1="226" y1="386" x2="226" y2="408" />
               <line x1="214" y1="408" x2="238" y2="408" />
@@ -694,6 +593,8 @@
     // =========================================================================
     function MediaCard({ item, featured = false }) {
       const [imgError, setImgError] = useState(false);
+      useEffect(() => { setImgError(false); }, [item.thumbnail]);
+
       const typeStyle = getMediaTypeStyle(item.jenis_media);
       const hasValidThumb = Boolean(item.thumbnail) && !imgError;
 
@@ -715,13 +616,7 @@
             target={item.link_media ? "_blank" : "_self"}
             rel="noopener noreferrer"
             onClick={handleOpenMedia}
-            aria-label={`Buka media ${item.judul_media}`}
-            className="relative aspect-video w-full overflow-hidden bg-slate-100 block"
-          >
-            {hasValidThumb ? (
-              <img
-                src={item.thumbnail}
-                alt={`Thumbnail ${item.judul_media}`}
+            aria-label={`Buka media ${item.judul_media}`} className="relative aspect-video w-full overflow-hidden bg-slate-100 block" > {hasValidThumb ? ( <img src={item.thumbnail} alt={`Thumbnail ${item.judul_media}`}
                 onError={() => setImgError(true)}
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -739,7 +634,7 @@
               </div>
             )}
 
-            <span className={`absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold shadow-md ${typeStyle.bg} ${typeStyle.text}`}>
+            <span className={`absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold shadow-md ${typeStyle.bg}${typeStyle.text}`}>
               <Icon name={typeStyle.icon} size={14} />
               {item.jenis_media}
             </span>
@@ -786,158 +681,12 @@
     }
 
     // =========================================================================
-    // MODAL PENGATURAN SPREADSHEET UNTUK GURU
-    // =========================================================================
-    function SpreadsheetConfigModal({ isOpen, onClose, currentUrl, onSaveUrl, onSyncNow, isSyncing, dataSource }) {
-      const [inputUrl, setInputUrl] = useState(currentUrl);
-      const [copied, setCopied] = useState(false);
-
-      useEffect(() => {
-        setInputUrl(currentUrl);
-      }, [currentUrl, isOpen]);
-
-      if (!isOpen) return null;
-
-      const appsScriptTemplate = `function doGet(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  function sheetToJson(name) {
-    var sheet = ss.getSheetByName(name);
-    if (!sheet) return [];
-    var data = sheet.getDataRange().getValues();
-    if (data.length < 2) return [];
-    var headers = data[0];
-    return data.slice(1).map(function(row) {
-      var obj = {};
-      headers.forEach(function(h, i) { obj[String(h).trim()] = row[i]; });
-      return obj;
-    });
-  }
-  var output = {
-    DATABASE_MEDIA: sheetToJson("DATABASE_MEDIA"),
-    KATEGORI: sheetToJson("KATEGORI"),
-    IDENTITAS: sheetToJson("IDENTITAS")
-  };
-  return ContentService.createTextOutput(JSON.stringify(output))
-    .setMimeType(ContentService.MimeType.JSON);
-}`;
-
-      const handleCopyScript = () => {
-        navigator.clipboard.writeText(appsScriptTemplate);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2500);
-      };
-
-      const handleSubmit = (e) => {
-        e.preventDefault();
-        onSaveUrl(inputUrl.trim());
-        onClose();
-      };
-
-      return (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl border-2 border-[#159B70]/20 my-8">
-            <div className="flex items-start justify-between gap-4 mb-5">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#159B70]/15 text-[#087F5B] flex items-center justify-center">
-                  <Icon name="Database" size={24} />
-                </div>
-                <div>
-                  <h2 className="font-display font-bold text-2xl text-slate-800">
-                    Pengaturan Data Google Spreadsheet
-                  </h2>
-                  <p className="text-sm text-slate-500">
-                    Status sumber saat ini:{" "}
-                    <span className="font-bold text-[#159B70]">
-                      {dataSource === "spreadsheet" ? "Terhubung ke Google Spreadsheet" : "Data Contoh Bawaan (Demo)"}
-                    </span>
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={onClose}
-                aria-label="Tutup pengaturan"
-                className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"
-              >
-                <Icon name="X" size={20} />
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-sm font-bold text-slate-700 mb-1.5">
-                  URL Endpoint Google Apps Script (Web App JSON)
-                </label>
-                <input
-                  type="url"
-                  value={inputUrl}
-                  onChange={(e) => setInputUrl(e.target.value)}
-                  placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-                  className="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-[#159B70] focus:outline-none text-sm"
-                />
-                <p className="text-xs text-slate-500 mt-1.5">
-                  Tip GitHub Pages: Untuk mengunci URL bagi semua siswa, tempel URL ini di baris <code className="bg-slate-100 px-1 rounded">DEFAULT_GOOGLE_SCRIPT_URL</code> pada file <code className="bg-slate-100 px-1 rounded">index.html</code>.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-3 pt-1">
-                <button
-                  type="submit"
-                  className="px-5 py-3 rounded-2xl bg-[#159B70] hover:bg-[#087F5B] text-white font-display font-bold text-sm flex items-center gap-2 shadow-md"
-                >
-                  <Icon name="CheckCircle2" size={18} />
-                  Simpan & Muat Data
-                </button>
-                <button
-                  type="button"
-                  onClick={onSyncNow}
-                  disabled={isSyncing}
-                  className="px-5 py-3 rounded-2xl bg-[#FFD65A] hover:bg-[#FACC15] text-slate-900 font-display font-bold text-sm flex items-center gap-2 shadow-sm disabled:opacity-50"
-                >
-                  <Icon name="RefreshCw" size={18} className={isSyncing ? "animate-spin" : ""} />
-                  {isSyncing ? "Menyinkronkan..." : "Sinkronkan Sekarang"}
-                </button>
-              </div>
-            </form>
-
-            <div className="mt-6 pt-5 border-t border-slate-100">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                  Kode Google Apps Script (Extensions → Apps Script)
-                </span>
-                <button
-                  type="button"
-                  onClick={handleCopyScript}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#159B70] hover:text-[#087F5B]"
-                >
-                  <Icon name="Copy" size={14} />
-                  {copied ? "Tersalin!" : "Salin Kode"}
-                </button>
-              </div>
-              <pre className="bg-slate-900 text-emerald-300 text-xs p-3.5 rounded-2xl overflow-x-auto leading-relaxed">
-                {appsScriptTemplate}
-              </pre>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    // =========================================================================
     // KOMPONEN UTAMA: App
     // =========================================================================
     function App() {
-      const [apiUrl, setApiUrl] = useState(() => {
-        try {
-          return localStorage.getItem(API_URL_STORAGE_KEY) || DEFAULT_GOOGLE_SCRIPT_URL;
-        } catch {
-          return DEFAULT_GOOGLE_SCRIPT_URL;
-        }
-      });
-
       const [mediaList, setMediaList] = useState(FALLBACK_MEDIA);
       const [kategoriList, setKategoriList] = useState(FALLBACK_KATEGORI);
       const [identitas, setIdentitas] = useState(FALLBACK_IDENTITAS);
-      const [dataSource, setDataSource] = useState("fallback");
       const [isLoading, setIsLoading] = useState(true);
       const [errorMsg, setErrorMsg] = useState("");
 
@@ -949,19 +698,17 @@
 
       const [activeSection, setActiveSection] = useState("beranda");
       const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-      const [configModalOpen, setConfigModalOpen] = useState(false);
 
       const featuredScrollRef = useRef(null);
 
-      const loadAllData = async (urlToFetch, force = false) => {
+      const loadAllData = async (force = false) => {
         setIsLoading(true);
         setErrorMsg("");
         try {
-          const data = await fetchSheetData(urlToFetch, force);
+          const data = await fetchSheetData(force);
           setMediaList(data.media);
           setKategoriList(data.kategori);
           setIdentitas(data.identitas);
-          setDataSource(data.source);
         } catch (err) {
           setErrorMsg(err.message || "Gagal menyinkronkan data dari Google Spreadsheet.");
         } finally {
@@ -970,8 +717,8 @@
       };
 
       useEffect(() => {
-        loadAllData(apiUrl, false);
-      }, [apiUrl]);
+        loadAllData(false);
+      }, []);
 
       useEffect(() => {
         const sections = ["beranda", "pilih-kelas", "jelajahi-media", "elemen-pai", "tentang"];
@@ -988,15 +735,6 @@
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
       }, []);
-
-      const handleSaveApiUrl = (newUrl) => {
-        try {
-          localStorage.setItem(API_URL_STORAGE_KEY, newUrl);
-          localStorage.removeItem(CACHE_KEY);
-        } catch {}
-        setApiUrl(newUrl);
-        loadAllData(newUrl, true);
-      };
 
       const scrollToSection = (id) => {
         setMobileMenuOpen(false);
@@ -1099,21 +837,12 @@
 
               <div className="flex items-center gap-2.5">
                 <button
-                  onClick={() => loadAllData(apiUrl, true)}
-                  title="Sinkronkan Data Spreadsheet Sekarang"
-                  className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-[#FFF9EA] hover:bg-[#FFD65A]/40 border border-[#FFD65A] text-slate-800 font-bold text-sm transition-colors"
+                  onClick={() => loadAllData(true)}
+                  title="Sinkronkan Data Terbaru"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FFF9EA] hover:bg-[#FFD65A]/40 border border-[#FFD65A] text-slate-800 font-bold text-sm transition-colors"
                 >
                   <Icon name="RefreshCw" size={16} className={isLoading ? "animate-spin text-[#159B70]" : "text-[#159B70]"} />
                   <span>Sinkronkan</span>
-                </button>
-
-                <button
-                  onClick={() => setConfigModalOpen(true)}
-                  title="Pengaturan Google Spreadsheet (Mode Guru)"
-                  aria-label="Pengaturan Google Spreadsheet"
-                  className="w-11 h-11 rounded-2xl bg-[#159B70]/10 hover:bg-[#159B70]/20 text-[#087F5B] flex items-center justify-center transition-colors"
-                >
-                  <Icon name="Database" size={20} />
                 </button>
 
                 <button
@@ -1141,13 +870,6 @@
                     <Icon name="ChevronRight" size={18} />
                   </button>
                 ))}
-                <button
-                  onClick={() => { setMobileMenuOpen(false); loadAllData(apiUrl, true); }}
-                  className="w-full text-left px-4 py-3 rounded-2xl bg-[#FFF9EA] text-[#087F5B] font-bold text-sm flex items-center gap-2"
-                >
-                  <Icon name="RefreshCw" size={16} />
-                  <span>Sinkronkan Data Spreadsheet</span>
-                </button>
               </div>
             )}
           </header>
@@ -1212,7 +934,7 @@
                 </div>
 
                 <div className="lg:col-span-5">
-                  <HudhudMascot customMaskotUrl={identitas.maskot} variant="hero" />
+                  <HudhudMascot customMaskotUrl={identitas.maskot} />
                 </div>
               </div>
             </div>
@@ -1244,7 +966,7 @@
                       role="button"
                       tabIndex={0}
                       onKeyDown={(e) => e.key === "Enter" && handleSelectKelasFromCard(item.kelas)}
-                      className={`cursor-pointer rounded-3xl bg-gradient-to-br ${item.bg} p-5 text-white shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between relative overflow-hidden ${
+                      className={`cursor-pointer rounded-3xl bg-gradient-to-br ${item.bg} p-5 text-white shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between relative overflow-hidden${
                         isSelected ? "ring-4 ring-[#FFD65A] scale-[1.02]" : ""
                       }`}
                     >
@@ -1375,370 +1097,4 @@
                       className={`px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition-all ${
                         selectedJenis === jenis
                           ? "bg-[#159B70] text-white shadow-sm"
-                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                      }`}
-                    >
-                      {jenis}
-                    </button>
-                  ))}
-
-                  {(searchQuery || selectedKelas !== "Semua" || selectedElemen !== "Semua" || selectedJenis !== "Semua") && (
-                    <button
-                      onClick={handleResetFilters}
-                      className="ml-auto px-4 py-2 rounded-full text-xs font-extrabold bg-[#FF9166]/20 text-[#C84E20] hover:bg-[#FF9166]/30 whitespace-nowrap flex items-center gap-1"
-                    >
-                      <Icon name="RotateCcw" size={14} />
-                      Reset Filter
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Error State */}
-              {errorMsg && (
-                <div className="mb-8 p-5 rounded-3xl bg-red-50 border-2 border-red-200 text-red-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <Icon name="AlertTriangle" size={24} className="text-red-600" />
-                    <div>
-                      <p className="font-bold">Gagal memuat data dari Spreadsheet</p>
-                      <p className="text-sm">{errorMsg} (Menampilkan data cadangan bawaan)</p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => loadAllData(apiUrl, true)}
-                    className="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-sm"
-                  >
-                    Coba Lagi
-                  </button>
-                </div>
-              )}
-
-              {/* Loading Skeleton */}
-              {isLoading ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                  {[1, 2, 3, 4].map((n) => (
-                    <div key={n} className="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm animate-pulse space-y-4">
-                      <div className="aspect-video bg-slate-200 rounded-2xl" />
-                      <div className="h-5 bg-slate-200 rounded-lg w-3/4" />
-                      <div className="h-4 bg-slate-200 rounded-lg w-full" />
-                      <div className="h-11 bg-slate-200 rounded-2xl w-full" />
-                    </div>
-                  ))}
-                </div>
-              ) : filteredMedia.length === 0 ? (
-                <div className="bg-white rounded-3xl p-12 text-center border-2 border-dashed border-slate-200 max-w-xl mx-auto">
-                  <div className="w-16 h-16 rounded-2xl bg-[#FFD65A]/40 text-[#D97706] flex items-center justify-center mx-auto mb-4">
-                    <Icon name="SearchX" size={32} />
-                  </div>
-                  <h3 className="font-display font-bold text-2xl text-slate-800 mb-2">
-                    Media Belum Ditemukan
-                  </h3>
-                  <p className="text-slate-600 mb-6">
-                    Coba ubah kata kunci pencarian atau pilih filter kelas dan elemen PAI lainnya.
-                  </p>
-                  <button
-                    onClick={handleResetFilters}
-                    className="px-6 py-3 rounded-2xl bg-[#159B70] text-white font-display font-bold shadow-md"
-                  >
-                    Tampilkan Semua Media
-                  </button>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
-                  {filteredMedia.map((item, idx) => (
-                    <MediaCard key={`${item.id_media}-${idx}`} item={item} />
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* SECTION 4 — JELAJAHI BERDASARKAN ELEMEN PAI */}
-          <section id="elemen-pai" className="py-16 lg:py-24 bg-gradient-to-b from-white to-[#F0F9FF]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-2xl mx-auto mb-12">
-                <span className="inline-block px-4 py-1.5 rounded-full bg-[#A995E8]/25 text-[#5B21B6] font-extrabold text-xs uppercase tracking-wider mb-3">
-                  5 Pilar Kurikulum PAI
-                </span>
-                <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900">
-                  Belajar Semua Materi PAI!
-                </h2>
-                <p className="text-slate-600 mt-3 text-base sm:text-lg">
-                  Pilih elemen Pendidikan Agama Islam di bawah ini untuk mendalami setiap bidang keilmuan.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-                {kategoriList.map((kat, idx) => {
-                  const icons = ["BookOpen", "HeartHandshake", "Sparkles", "Droplets", "Landmark"];
-                  const iconName = icons[idx % icons.length];
-                  const countElemen = mediaList.filter(
-                    (m) => m.elemen_pai.toLowerCase() === kat.nama_kategori.toLowerCase()
-                  ).length;
-
-                  return (
-                    <div
-                      key={kat.id}
-                      className="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border-2 border-slate-100 flex flex-col justify-between"
-                    >
-                      <div>
-                        <div
-                          className="w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-md mb-5"
-                          style={{ backgroundColor: kat.warna || "#159B70" }}
-                        >
-                          {kat.gambar ? (
-                            <img src={kat.gambar} alt={kat.nama_kategori} className="w-10 h-10 object-contain" />
-                          ) : (
-                            <Icon name={iconName} size={30} />
-                          )}
-                        </div>
-
-                        <span className="text-xs font-extrabold text-slate-400 uppercase tracking-wider">
-                          {countElemen} Media Tersedia
-                        </span>
-                        <h3 className="font-display font-bold text-xl text-slate-900 mt-1 mb-2.5">
-                          {kat.nama_kategori}
-                        </h3>
-                        <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                          {kat.deskripsi}
-                        </p>
-                      </div>
-
-                      <button
-                        onClick={() => handleSelectElemenFromCard(kat.nama_kategori)}
-                        className="w-full min-h-[46px] px-4 py-3 rounded-2xl font-display font-bold text-sm text-white shadow-sm hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-                        style={{ backgroundColor: kat.warna || "#159B70" }}
-                      >
-                        <span>Jelajahi Elemen</span>
-                        <Icon name="ArrowRight" size={16} />
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 5 — MEDIA UNGGULAN */}
-          <section className="py-16 lg:py-20 bg-[#FFF9EA] border-y-2 border-[#FFD65A]/40">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FFD65A] text-slate-900 font-extrabold text-xs uppercase tracking-wider mb-3">
-                    <Icon name="Star" size={14} />
-                    Rekomendasi Guru
-                  </span>
-                  <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900">
-                    Media Pilihan Minggu Ini!
-                  </h2>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => scrollFeaturedCarousel("left")}
-                    aria-label="Geser ke kiri"
-                    className="w-12 h-12 rounded-2xl bg-white hover:bg-[#159B70] text-slate-700 hover:text-white border border-slate-200 shadow-sm flex items-center justify-center transition-colors"
-                  >
-                    <Icon name="ChevronLeft" size={24} />
-                  </button>
-                  <button
-                    onClick={() => scrollFeaturedCarousel("right")}
-                    aria-label="Geser ke kanan"
-                    className="w-12 h-12 rounded-2xl bg-white hover:bg-[#159B70] text-slate-700 hover:text-white border border-slate-200 shadow-sm flex items-center justify-center transition-colors"
-                  >
-                    <Icon name="ChevronRight" size={24} />
-                  </button>
-                </div>
-              </div>
-
-              <div
-                ref={featuredScrollRef}
-                className="flex gap-6 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory"
-              >
-                {featuredMedia.map((item, idx) => (
-                  <div
-                    key={`feat-${item.id_media}-${idx}`}
-                    className="min-w-[300px] sm:min-w-[360px] lg:min-w-[390px] snap-start"
-                  >
-                    <MediaCard item={item} featured={true} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 6 — PETUALANGAN BELAJAR */}
-          <section className="py-16 lg:py-24 bg-gradient-to-br from-[#159B70] via-[#087F5B] to-[#065F46] text-white relative overflow-hidden">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="bg-white/10 backdrop-blur-md border-2 border-white/20 rounded-[2.5rem] p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-2xl">
-                <div className="lg:col-span-5">
-                  <HudhudMascot customMaskotUrl={identitas.maskot} variant="adventure" />
-                </div>
-
-                <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-                  <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFD65A] text-slate-900 font-extrabold text-xs uppercase tracking-wider">
-                    <Icon name="Compass" size={15} />
-                    Pemandu Belajar Ceria
-                  </span>
-
-                  <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight">
-                    Siap Bertualang Bersama Hudhud?
-                  </h2>
-
-                  <p className="text-lg sm:text-xl text-emerald-50 leading-relaxed">
-                    “Setiap media adalah petualangan baru. Ayo belajar, bermain, dan menemukan ilmu bersama!”
-                  </p>
-
-                  <div className="pt-2">
-                    <button
-                      onClick={() => scrollToSection("jelajahi-media")}
-                      className="min-h-[56px] px-8 py-4 rounded-2xl bg-[#FFD65A] hover:bg-[#FACC15] text-slate-900 font-display font-bold text-lg shadow-xl hover:shadow-2xl active:scale-[0.98] transition-all inline-flex items-center gap-3"
-                    >
-                      <Icon name="PlayCircle" size={24} />
-                      <span>Mulai Petualangan</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 7 — TENTANG MBI-PAI */}
-          <section id="tentang" className="py-16 lg:py-24 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div className="lg:col-span-6 space-y-5">
-                  <span className="inline-block px-4 py-1.5 rounded-full bg-[#159B70]/15 text-[#087F5B] font-extrabold text-xs uppercase tracking-wider">
-                    Tentang Platform
-                  </span>
-                  <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900">
-                    Apa Itu MBI-PAI?
-                  </h2>
-                  <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                    {identitas.deskripsi}
-                  </p>
-                  <div className="p-5 rounded-3xl bg-[#FFF9EA] border-2 border-[#FFD65A]/60">
-                    <p className="text-sm font-bold text-[#087F5B] flex items-center gap-2">
-                      <Icon name="Sheet" size={18} />
-                      Terintegrasi Google Spreadsheet Real-Time
-                    </p>
-                    <p className="text-sm text-slate-600 mt-1">
-                      Guru dapat menambahkan link video, game Wordwall, kuis, maupun LKPD digital langsung melalui Google Sheets tanpa perlu mengubah kode website.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {[
-                    {
-                      icon: "Smile",
-                      title: "Akses Mudah bagi Siswa",
-                      desc: "Memudahkan siswa mengakses media pembelajaran PAI dengan tampilan ramah anak.",
-                      color: "bg-[#159B70]/10 text-[#159B70]"
-                    },
-                    {
-                      icon: "Monitor",
-                      title: "Optimal di IFP & Kelas",
-                      desc: "Membantu guru memanfaatkan teknologi dan layar sentuh kelas dalam pembelajaran.",
-                      color: "bg-[#59BCEB]/15 text-[#0284C7]"
-                    },
-                    {
-                      icon: "Sparkles",
-                      title: "Belajar Aktif & Seru",
-                      desc: "Meningkatkan pengalaman belajar yang aktif, interaktif, dan menyenangkan.",
-                      color: "bg-[#FFD65A]/35 text-[#B45309]"
-                    },
-                    {
-                      icon: "Layers",
-                      title: "Lengkap Kelas 1–6 SD",
-                      desc: "Mendukung pembelajaran PAI seluruh jenjang kelas 1 sampai 6 Sekolah Dasar.",
-                      color: "bg-[#A995E8]/25 text-[#6D28D9]"
-                    }
-                  ].map((goal, idx) => (
-                    <div key={idx} className="p-6 rounded-3xl bg-slate-50 border border-slate-100 hover:shadow-md transition-shadow">
-                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 ${goal.color}`}>
-                        <Icon name={goal.icon} size={24} />
-                      </div>
-                      <h3 className="font-display font-bold text-lg text-slate-900 mb-1.5">{goal.title}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">{goal.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 8 — FOOTER */}
-          <footer className="bg-[#087F5B] text-white pt-14 pb-10 relative overflow-hidden mt-auto">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
-                <div className="md:col-span-5 space-y-4">
-                  <div className="inline-block bg-white px-4 py-2.5 rounded-2xl shadow-md">
-                    <MbiPaiLogo logoUrl={identitas.logo} />
-                  </div>
-                  <p className="text-emerald-100 text-base font-semibold">
-                    “{identitas.slogan}”
-                  </p>
-                  <p className="text-sm text-emerald-200/90">
-                    Dikelola oleh: <strong className="text-white">{identitas.nama_pengelola}</strong>
-                  </p>
-                </div>
-
-                <div className="md:col-span-4 space-y-3">
-                  <h3 className="font-display font-bold text-lg text-[#FFD65A]">Navigasi Cepat</h3>
-                  <ul className="space-y-2 text-sm text-emerald-100">
-                    {navLinks.map((link) => (
-                      <li key={link.id}>
-                        <button
-                          onClick={() => scrollToSection(link.id)}
-                          className="hover:text-[#FFD65A] transition-colors flex items-center gap-1.5"
-                        >
-                          <Icon name="ChevronRight" size={14} />
-                          {link.label}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="md:col-span-3 space-y-3">
-                  <h3 className="font-display font-bold text-lg text-[#FFD65A]">Mode Pengelola</h3>
-                  <p className="text-sm text-emerald-100 leading-relaxed">
-                    Perbarui daftar media pembelajaran langsung dari Google Spreadsheet Anda.
-                  </p>
-                  <button
-                    onClick={() => setConfigModalOpen(true)}
-                    className="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm inline-flex items-center gap-2 transition-colors"
-                  >
-                    <Icon name="Database" size={16} />
-                    Hubungkan Spreadsheet
-                  </button>
-                </div>
-              </div>
-
-              <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-emerald-100/90">
-                <p>{identitas.copyright}</p>
-                <p>Tahun Ajaran {new Date().getFullYear()} • Islamic Kids Interactive Learning World</p>
-              </div>
-            </div>
-          </footer>
-
-          {/* MODAL CONFIG */}
-          <SpreadsheetConfigModal
-            isOpen={configModalOpen}
-            onClose={() => setConfigModalOpen(false)}
-            currentUrl={apiUrl}
-            onSaveUrl={handleSaveApiUrl}
-            onSyncNow={() => loadAllData(apiUrl, true)}
-            isSyncing={isLoading}
-            dataSource={dataSource}
-          />
-        </div>
-      );
-    }
-
-    const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<App />);
-  </script>
-</body>
-</html>
+                          :
