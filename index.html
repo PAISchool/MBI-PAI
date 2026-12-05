@@ -64,7 +64,7 @@
     // =========================================================================
     // KONFIGURASI CACHE & DATA BAWAAN (FALLBACK)
     // =========================================================================
-    const CACHE_KEY = "mbi_pai_sheet_cache_v2";
+    const CACHE_KEY = "mbi_pai_sheet_cache_v3";
     const CACHE_TTL_MS = 10 * 60 * 1000; // Cache 10 menit
 
     const FALLBACK_IDENTITAS = {
@@ -73,8 +73,8 @@
       deskripsi: "MBI-PAI merupakan platform media pembelajaran digital Pendidikan Agama Islam yang dirancang untuk mendukung pembelajaran siswa Sekolah Dasar kelas 1–6 melalui berbagai media kreatif, interaktif, dan menyenangkan.",
       logo: "",
       maskot: "",
-      nama_pengelola: "Tim Pengembang Kurikulum & Guru PAI SD",
-      copyright: `© ${new Date().getFullYear()} MBI-PAI. Hak Cipta Dilindungi.`
+      nama_pengelola: "Tim Pengembang Media Interaktif PAI-SD",
+      copyright: `© ${new Date().getFullYear()} MBI-PAI — Media Belajar Interaktif Pendidikan Agama Islam.`
     };
 
     const FALLBACK_KATEGORI = [
@@ -116,7 +116,7 @@
       },
       {
         id: "elemen-5",
-        nama_kategori: "Sejarah Peradaban Islam",
+        nama_kategori: "SPI",
         deskripsi: "Menjelajahi kisah teladan 25 Nabi dan Rasul, sejarah Nabi Muhammad SAW, serta sahabat-sahabat mulia.",
         gambar: "",
         warna: "#EAB308",
@@ -127,33 +127,18 @@
 
     const FALLBACK_MEDIA = [
       {
-        id_media: "MED-001",
+        id_media: "PAI-101",
         judul_media: "Petualangan Huruf Hijaiyah & Harakat Dasar",
-        deskripsi: "Animasi interaktif mengenal 29 huruf hijaiyah lengkap dengan pelafalan makhraj dan permainan tebak harakat fathah, kasrah, dammah.",
+        deskripsi: "Animasi interaktif mengenal 29 huruf hijaiyah lengkap dengan pelafalan makhraj dan permainan tebak harakat.",
         kelas: "Kelas 1",
         elemen_pai: "Al-Qur'an Hadis",
         materi: "Aku Cinta Al-Qur'an",
-        jenis_media: "Film Animasi PAI",
+        jenis_media: "Film Animasi Islami",
         thumbnail: "",
         link_media: "https://www.youtube.com/results?search_query=belajar+huruf+hijaiyah+anak+sd",
         unggulan: "Ya",
         status: "aktif",
         tanggal_upload: "2026-11-28",
-        pembuat: "Tim Kreatif MBI-PAI"
-      },
-      {
-        id_media: "MED-002",
-        judul_media: "Simulasi Interaktif Tata Cara Wudu Sempurna",
-        deskripsi: "Game edukasi menyusun urutan rukun dan sunah wudu dengan benar sebelum melaksanakan salat fardu lima waktu.",
-        kelas: "Kelas 2",
-        elemen_pai: "Fikih",
-        materi: "Ayo Berwudu",
-        jenis_media: "Game Edukasi",
-        thumbnail: "",
-        link_media: "https://wordwall.net/id-id/community/tata-cara-wudhu",
-        unggulan: "Ya",
-        status: "aktif",
-        tanggal_upload: "2026-11-25",
         pembuat: "Tim Kreatif MBI-PAI"
       }
     ];
@@ -169,12 +154,12 @@
 
     const MEDIA_TYPES = [
       "Video Pembelajaran",
-      "Film Animasi PAI",
+      "Film Animasi Islami",
       "Game Edukasi",
       "LKPD Digital",
       "Presentasi Interaktif",
       "Kuis dan Evaluasi",
-      "Buku Digital",
+      "Buku Interaktif",
       "Media Audio"
     ];
 
@@ -200,7 +185,7 @@
     }
 
     // =========================================================================
-    // UTILITY & AUTO-CONVERT LINK GAMBAR GOOGLE DRIVE
+    // UTILITY & AUTO-CONVERT LINK GAMBAR GOOGLE DRIVE / GITHUB
     // =========================================================================
     function normalizeText(val) {
       return String(val ?? "").trim();
@@ -210,7 +195,6 @@
       const cleaned = normalizeText(url);
       if (!cleaned) return "";
 
-      // Otomatis ubah link Google Drive (/file/d/ID/view atau open?id=ID) menjadi direct image link
       const driveFileMatch = cleaned.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (driveFileMatch && driveFileMatch[1]) {
         return `https://lh3.googleusercontent.com/d/${driveFileMatch[1]}`;
@@ -224,7 +208,6 @@
         return `https://lh3.googleusercontent.com/d/${driveUcMatch[1]}`;
       }
 
-      // Otomatis ubah link GitHub blob menjadi raw.githubusercontent.com jika user menyalin URL halaman GitHub
       const githubBlobMatch = cleaned.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
       if (githubBlobMatch) {
         return `https://raw.githubusercontent.com/${githubBlobMatch[1]}/${githubBlobMatch[2]}/${githubBlobMatch[3]}`;
@@ -235,7 +218,7 @@
 
     function isActiveStatus(status) {
       const s = normalizeText(status).toLowerCase();
-      return s === "" || s === "aktif" || s === "active" || s === "ya" || s === "1" || s === "true";
+      return s === "aktif" || s === "active" || s === "ya" || s === "1" || s === "true";
     }
 
     function isFeaturedStatus(unggulan) {
@@ -361,7 +344,7 @@
     }
 
     // =========================================================================
-    // LOGO & MASKOT 3D BURUNG HUDHUD (DENGAN LATAR TAMAN BELAJAR ISLAMI)
+    // LOGO & MASKOT 3D BURUNG HUDHUD
     // =========================================================================
     function MbiPaiLogo({ logoUrl, size = "md" }) {
       const [logoErr, setLogoErr] = useState(false);
@@ -404,19 +387,13 @@
 
     function IslamicGardenBackdrop() {
       return (
-        <svg
-          viewBox="0 0 500 480"
-          className="w-full h-auto pointer-events-none"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 500 480" className="w-full h-auto pointer-events-none" aria-hidden="true">
           <defs>
             <linearGradient id="gardenHillBg" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#38D9A9" />
               <stop offset="100%" stopColor="#159B70" />
             </linearGradient>
           </defs>
-
-          {/* Siluet Kubah & Menara Masjid Taman Belajar Islami */}
           <g opacity="0.22">
             <path d="M55 370 L55 260 Q95 215 135 260 L135 370 Z" fill="#159B70" />
             <rect x="42" y="210" width="12" height="160" rx="6" fill="#087F5B" />
@@ -425,8 +402,6 @@
             <rect x="446" y="210" width="12" height="160" rx="6" fill="#087F5B" />
             <path d="M444 210 Q452 190 460 210 Z" fill="#FFD65A" />
           </g>
-
-          {/* Awan Ceria */}
           <g fill="#FFFFFF" opacity="0.95">
             <circle cx="88" cy="95" r="22" />
             <circle cx="112" cy="88" r="28" />
@@ -439,13 +414,9 @@
             <circle cx="428" cy="84" r="17" />
             <rect x="383" y="84" width="48" height="17" rx="8" />
           </g>
-
-          {/* Bulan Sabit & Bintang */}
           <path d="M425 135 A16 16 0 1 0 443 153 A13 13 0 1 1 425 135 Z" fill="#FFD65A" />
           <polygon points="75,155 79,164 89,165 81,172 83,182 75,176 67,182 69,172 61,165 71,164" fill="#FFD65A" />
           <polygon points="410,185 413,191 420,192 415,197 416,204 410,200 404,204 405,197 400,192 407,191" fill="#FF9166" />
-
-          {/* Bukit Hijau Tempat Berpijak */}
           <ellipse cx="250" cy="418" rx="205" ry="44" fill="url(#gardenHillBg)" />
           <ellipse cx="250" cy="410" rx="175" ry="26" fill="#63E6BE" opacity="0.45" />
         </svg>
@@ -456,7 +427,6 @@
       const [imgErr, setImgErr] = useState(false);
       useEffect(() => { setImgErr(false); }, [customMaskotUrl]);
 
-      // Jika user mengisi gambar maskot kustom di Spreadsheet, tampilkan gambar tersebut di atas latar belakang Taman Islami
       if (customMaskotUrl && !imgErr) {
         return (
           <div className="relative w-full max-w-[460px] mx-auto select-none flex items-center justify-center">
@@ -476,16 +446,10 @@
         );
       }
 
-      // Maskot bawaan lengkap
       return (
         <div className="relative w-full max-w-[460px] mx-auto select-none">
           <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-[#59BCEB]/30 via-[#FFD65A]/35 to-[#159B70]/25 blur-2xl" />
-          <svg
-            viewBox="0 0 500 480"
-            className="relative z-10 w-full h-auto drop-shadow-xl animate-float"
-            role="img"
-            aria-label="Ilustrasi 3D Maskot Burung Hudhud MBI-PAI"
-          >
+          <svg viewBox="0 0 500 480" className="relative z-10 w-full h-auto drop-shadow-xl animate-float" role="img" aria-label="Ilustrasi 3D Maskot Burung Hudhud MBI-PAI">
             <defs>
               <radialGradient id="hudhudBody" cx="35%" cy="30%" r="70%">
                 <stop offset="0%" stopColor="#FFC178" />
@@ -514,155 +478,23 @@
                 <stop offset="100%" stopColor="#159B70" />
               </linearGradient>
             </defs>
-
-            <g opacity="0.22">
-              <path d="M55 370 L55 260 Q95 215 135 260 L135 370 Z" fill="#159B70" />
-              <rect x="42" y="210" width="12" height="160" rx="6" fill="#087F5B" />
-              <path d="M40 210 Q48 190 56 210 Z" fill="#FFD65A" />
-              <path d="M365 370 L365 260 Q405 215 445 260 L445 370 Z" fill="#159B70" />
-              <rect x="446" y="210" width="12" height="160" rx="6" fill="#087F5B" />
-              <path d="M444 210 Q452 190 460 210 Z" fill="#FFD65A" />
-            </g>
-
-            <g fill="#FFFFFF" opacity="0.95">
-              <circle cx="88" cy="95" r="22" />
-              <circle cx="112" cy="88" r="28" />
-              <circle cx="138" cy="96" r="20" />
-              <rect x="85" y="96" width="56" height="20" rx="10" />
-            </g>
-            <g fill="#FFFFFF" opacity="0.9">
-              <circle cx="385" cy="82" r="18" />
-              <circle cx="406" cy="76" r="24" />
-              <circle cx="428" cy="84" r="17" />
-              <rect x="383" y="84" width="48" height="17" rx="8" />
-            </g>
-            <path d="M425 135 A16 16 0 1 0 443 153 A13 13 0 1 1 425 135 Z" fill="#FFD65A" />
-            <polygon points="75,155 79,164 89,165 81,172 83,182 75,176 67,182 69,172 61,165 71,164" fill="#FFD65A" />
-            <polygon points="410,185 413,191 420,192 415,197 416,204 410,200 404,204 405,197 400,192 407,191" fill="#FF9166" />
-
             <ellipse cx="250" cy="415" rx="205" ry="44" fill="url(#gardenHill)" />
-            <ellipse cx="250" cy="408" rx="175" ry="26" fill="#63E6BE" opacity="0.45" />
-
-            <g transform="translate(150, 290) rotate(-18)">
-              <rect x="0" y="0" width="24" height="82" rx="12" fill="url(#wingGrad)" />
-              <rect x="0" y="34" width="24" height="18" fill="#FFFFFF" />
-            </g>
-            <g transform="translate(326, 290) rotate(18)">
-              <rect x="-24" y="0" width="24" height="82" rx="12" fill="url(#wingGrad)" />
-              <rect x="-24" y="34" width="24" height="18" fill="#FFFFFF" />
-            </g>
-
-            <g>
-              <g transform="translate(212, 118) rotate(-34)">
-                <rect x="-10" y="-68" width="20" height="72" rx="10" fill="url(#hudhudBody)" />
-                <path d="M-10 -52 L10 -52 L10 -42 L-10 -42 Z" fill="#FFFFFF" />
-                <path d="M-10 -68 Q0 -75 10 -68 L10 -52 L-10 -52 Z" fill="#1F1A30" />
-              </g>
-              <g transform="translate(232, 108) rotate(-16)">
-                <rect x="-11" y="-78" width="22" height="82" rx="11" fill="url(#hudhudBody)" />
-                <path d="M-11 -60 L11 -60 L11 -49 L-11 -49 Z" fill="#FFFFFF" />
-                <path d="M-11 -78 Q0 -86 11 -78 L11 -60 L-11 -60 Z" fill="#1F1A30" />
-              </g>
-              <g transform="translate(254, 104) rotate(2)">
-                <rect x="-12" y="-84" width="24" height="88" rx="12" fill="url(#hudhudBody)" />
-                <path d="M-12 -65 L12 -65 L12 -53 L-12 -53 Z" fill="#FFFFFF" />
-                <path d="M-12 -84 Q0 -92 12 -84 L12 -65 L-12 -65 Z" fill="#1F1A30" />
-              </g>
-              <g transform="translate(276, 110) rotate(20)">
-                <rect x="-11" y="-76" width="22" height="80" rx="11" fill="url(#hudhudBody)" />
-                <path d="M-11 -58 L11 -58 L11 -47 L-11 -47 Z" fill="#FFFFFF" />
-                <path d="M-11 -76 Q0 -84 11 -76 L11 -58 L-11 -58 Z" fill="#1F1A30" />
-              </g>
-              <g transform="translate(295, 122) rotate(36)">
-                <rect x="-10" y="-64" width="20" height="68" rx="10" fill="url(#hudhudBody)" />
-                <path d="M-10 -48 L10 -48 L10 -38 L-10 -38 Z" fill="#FFFFFF" />
-                <path d="M-10 -64 Q0 -71 10 -64 L10 -48 L-10 -48 Z" fill="#1F1A30" />
-              </g>
-            </g>
-
             <ellipse cx="250" cy="295" rx="84" ry="96" fill="url(#hudhudBody)" />
             <ellipse cx="250" cy="306" rx="64" ry="76" fill="url(#hudhudBelly)" />
-
             <g transform="translate(250, 305)">
-              <path
-                d="M-54 -44 L54 -44 L54 6 C54 44 0 68 0 68 C0 68 -54 44 -54 6 Z"
-                fill="url(#paiShield)"
-                stroke="url(#goldTrim)"
-                strokeWidth="6"
-                strokeLinejoin="round"
-              />
-              <text
-                x="0"
-                y="14"
-                textAnchor="middle"
-                fill="#FFFFFF"
-                fontFamily="Fredoka, sans-serif"
-                fontWeight="700"
-                fontSize="32"
-                letterSpacing="2"
-              >
-                PAI
-              </text>
-              <polygon points="0,-24 3,-18 9,-17 4,-12 6,-6 0,-9 -6,-6 -4,-12 -9,-17 -3,-18" fill="#FFD65A" />
+              <path d="M-54 -44 L54 -44 L54 6 C54 44 0 68 0 68 C0 68 -54 44 -54 6 Z" fill="url(#paiShield)" stroke="url(#goldTrim)" strokeWidth="6" strokeLinejoin="round" />
+              <text x="0" y="14" textAnchor="middle" fill="#FFFFFF" fontFamily="Fredoka, sans-serif" fontWeight="700" fontSize="32" letterSpacing="2">PAI</text>
             </g>
-
-            <g transform="translate(158, 255) rotate(-14)">
-              <ellipse cx="0" cy="35" rx="28" ry="62" fill="url(#wingGrad)" />
-              <path d="M-24 25 L24 25 L24 37 L-24 37 Z" fill="#FFFFFF" />
-              <path d="M-20 52 L20 52 L20 62 L-20 62 Z" fill="#FFFFFF" />
-            </g>
-            <g transform="translate(118, 285) rotate(-10)">
-              <rect x="0" y="0" width="64" height="50" rx="8" fill="#59BCEB" stroke="#FFFFFF" strokeWidth="3" />
-              <path d="M32 4 L32 46" stroke="#FFFFFF" strokeWidth="3" />
-            </g>
-
-            <g transform="translate(342, 255) rotate(14)">
-              <ellipse cx="0" cy="35" rx="28" ry="62" fill="url(#wingGrad)" />
-              <path d="M-24 25 L24 25 L24 37 L-24 37 Z" fill="#FFFFFF" />
-              <path d="M-20 52 L20 52 L20 62 L-20 62 Z" fill="#FFFFFF" />
-            </g>
-            <g transform="translate(366, 225) rotate(24)">
-              <rect x="0" y="18" width="18" height="92" rx="4" fill="#FFD65A" stroke="#D97706" strokeWidth="2" />
-              <rect x="0" y="10" width="18" height="12" rx="3" fill="#FF9166" />
-              <polygon points="0,110 18,110 9,130" fill="#FDE68A" />
-            </g>
-
             <circle cx="250" cy="178" r="66" fill="url(#hudhudBody)" />
-            <ellipse cx="204" cy="194" rx="14" ry="9" fill="#FF7B7B" opacity="0.55" />
-            <ellipse cx="296" cy="194" rx="14" ry="9" fill="#FF7B7B" opacity="0.55" />
-
             <circle cx="224" cy="176" r="19" fill="#FFFFFF" />
             <circle cx="227" cy="176" r="11" fill="#1E293B" />
-            <circle cx="231" cy="171" r="4.5" fill="#FFFFFF" />
-
             <circle cx="276" cy="176" r="19" fill="#FFFFFF" />
             <circle cx="273" cy="176" r="11" fill="#1E293B" />
-            <circle cx="277" cy="171" r="4.5" fill="#FFFFFF" />
-
             <path d="M241 190 Q250 185 259 190 L253 236 Q250 241 247 236 Z" fill="#2B2640" />
-
             <g transform="translate(250, 136)">
               <rect x="-64" y="-13" width="128" height="26" rx="13" fill="#087F5B" stroke="#FFD65A" strokeWidth="3" />
               <rect x="-34" y="-11" width="68" height="22" rx="8" fill="#FFFFFF" />
-              <text
-                x="0"
-                y="5"
-                textAnchor="middle"
-                fill="#087F5B"
-                fontFamily="Fredoka, sans-serif"
-                fontWeight="700"
-                fontSize="17"
-                letterSpacing="1.5"
-              >
-                MBI
-              </text>
-            </g>
-
-            <g stroke="#D97706" strokeWidth="6" strokeLinecap="round">
-              <line x1="226" y1="386" x2="226" y2="408" />
-              <line x1="214" y1="408" x2="238" y2="408" />
-              <line x1="274" y1="386" x2="274" y2="408" />
-              <line x1="262" y1="408" x2="286" y2="408" />
+              <text x="0" y="5" textAnchor="middle" fill="#087F5B" fontFamily="Fredoka, sans-serif" fontWeight="700" fontSize="17" letterSpacing="1.5">MBI</text>
             </g>
           </svg>
         </div>
@@ -711,7 +543,6 @@
             ) : (
               <div className={`w-full h-full bg-gradient-to-br ${typeStyle.gradient} p-5 flex flex-col justify-between relative overflow-hidden`}>
                 <div className="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/15" />
-                <div className="absolute right-8 top-4 w-12 h-12 rounded-full bg-white/10" />
                 <div className="w-12 h-12 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center text-white shadow-sm">
                   <Icon name={typeStyle.icon} size={24} />
                 </div>
@@ -768,6 +599,304 @@
     }
 
     // =========================================================================
+    // MODAL POP-UP FORM KOLABORASI GURU
+    // =========================================================================
+    function TeacherCollabModal({ isOpen, onClose, kategoriList }) {
+      const initialForm = {
+        pembuat: "",
+        judul_media: "",
+        kelas: "Kelas 1",
+        elemen_pai: "Al-Qur'an Hadis",
+        materi: "",
+        jenis_media: "Video Pembelajaran",
+        deskripsi: "",
+        link_media: "",
+        thumbnail: "",
+        pin: ""
+      };
+
+      const [formData, setFormData] = useState(initialForm);
+      const [submitting, setSubmitting] = useState(false);
+      const [submitResult, setSubmitResult] = useState(null);
+
+      if (!isOpen) return null;
+
+      const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
+      };
+
+      const handleSubmit = async (e) => {
+        e.preventDefault();
+        const endpoint = normalizeText(DEFAULT_GOOGLE_SCRIPT_URL);
+
+        if (!endpoint) {
+          setSubmitResult({
+            type: "error",
+            text: "URL Google Apps Script belum ditanam pada DEFAULT_GOOGLE_SCRIPT_URL di file index.html."
+          });
+          return;
+        }
+
+        setSubmitting(true);
+        setSubmitResult(null);
+
+        try {
+          // Menggunakan text/plain agar kompatibel dengan CORS Google Apps Script tanpa preflight error
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(formData)
+          });
+
+          const resJson = await response.json();
+          if (resJson.status === "success") {
+            setSubmitResult({
+              type: "success",
+              text: `${resJson.message} (Kode ID: ${resJson.id_media})`
+            });
+            setFormData(initialForm);
+          } else {
+            setSubmitResult({
+              type: "error",
+              text: resJson.message || "Gagal mengirim karya media."
+            });
+          }
+        } catch (err) {
+          setSubmitResult({
+            type: "error",
+            text: "Koneksi gagal. Pastikan kode Apps Script terbaru (doPost) sudah di-deploy sebagai Versi Baru."
+          });
+        } finally {
+          setSubmitting(false);
+        }
+      };
+
+      return (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-collab-title"
+        >
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-2 border-[#159B70]/25 my-8 max-h-[92vh] overflow-y-auto">
+            {/* Header Modal */}
+            <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-slate-100">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-[#159B70]/15 text-[#087F5B] flex items-center justify-center">
+                  <Icon name="Send" size={24} />
+                </div>
+                <div>
+                  <h2 id="modal-collab-title" className="font-display font-bold text-2xl text-slate-900">
+                    Kirim Karya Media PAI
+                  </h2>
+                  <p className="text-sm text-slate-500">
+                    Bagikan tautan media interaktif Anda untuk siswa SD se-Nusantara.
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={onClose}
+                aria-label="Tutup formulir"
+                className="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"
+              >
+                <Icon name="X" size={20} />
+              </button>
+            </div>
+
+            {/* Notifikasi Hasil Kirim */}
+            {submitResult && (
+              <div
+                className={`mb-5 p-4 rounded-2xl border-2 flex items-start gap-3 ${
+                  submitResult.type === "success"
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+                    : "bg-red-50 border-red-200 text-red-900"
+                }`}
+              >
+                <Icon
+                  name={submitResult.type === "success" ? "CheckCircle2" : "AlertCircle"}
+                  size={22}
+                  className={submitResult.type === "success" ? "text-emerald-600 mt-0.5" : "text-red-600 mt-0.5"}
+                />
+                <div className="text-sm font-semibold leading-relaxed">{submitResult.text}</div>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-1">
+                    Nama Guru & Asal Sekolah <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="pembuat"
+                    required
+                    value={formData.pembuat}
+                    onChange={handleChange}
+                    placeholder="Contoh: Ahmad, S.Pd.I - SDN 1..."
+                    className="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-[#159B70] focus:outline-none text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-1">
+                    Kode PIN Kontributor <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="password"
+                    name="pin"
+                    required
+                    value={formData.pin}
+                    onChange={handleChange}
+                    placeholder="Masukkan PIN Guru PAI"
+                    className="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-[#159B70] focus:outline-none text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-slate-700 mb-1">
+                  Judul Media Pembelajaran <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  name="judul_media"
+                  required
+                  value={formData.judul_media}
+                  onChange={handleChange}
+                  placeholder="Contoh: Game Edukasi Urutan Rukun Wudu"
+                  className="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-[#159B70] focus:outline-none text-sm"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-1">Kelas Sasaran</label>
+                  <select
+                    name="kelas"
+                    value={formData.kelas}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-[#159B70] focus:outline-none text-sm font-bold text-slate-700"
+                  >
+                    {CLASS_CARDS_CONFIG.map((c) => (
+                      <option key={c.kelas} value={c.kelas}>{c.kelas}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-1">Elemen PAI</label>
+                  <select
+                    name="elemen_pai"
+                    value={formData.elemen_pai}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-[#159B70] focus:outline-none text-sm font-bold text-slate-700"
+                  >
+                    {kategoriList.map((k) => (
+                      <option key={k.id} value={k.nama_kategori}>{k.nama_kategori}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-1">Jenis Media</label>
+                  <select
+                    name="jenis_media"
+                    value={formData.jenis_media}
+                    onChange={handleChange}
+                    className="w-full px-3.5 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-[#159B70] focus:outline-none text-sm font-bold text-slate-700"
+                  >
+                    {MEDIA_TYPES.map((jenis) => (
+                      <option key={jenis} value={jenis}>{jenis}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-slate-700 mb-1">
+                  Bab / Materi Pembelajaran
+                </label>
+                <input
+                  type="text"
+                  name="materi"
+                  value={formData.materi}
+                  onChange={handleChange}
+                  placeholder="Contoh: Bab 3 - Ayo Belajar Berwudu"
+                  className="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-[#159B70] focus:outline-none text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-slate-700 mb-1">
+                  Deskripsi Singkat Media
+                </label>
+                <textarea
+                  name="deskripsi"
+                  rows="2"
+                  value={formData.deskripsi}
+                  onChange={handleChange}
+                  placeholder="Jelaskan secara singkat cara penggunaan atau isi media pembelajaran ini..."
+                  className="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-[#159B70] focus:outline-none text-sm"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-1">
+                    Tautan / Link Media <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="url"
+                    name="link_media"
+                    required
+                    value={formData.link_media}
+                    onChange={handleChange}
+                    placeholder="https://wordwall.net/... atau https://youtu.be/..."
+                    className="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-[#159B70] focus:outline-none text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-1">
+                    Link Gambar Thumbnail (Opsional)
+                  </label>
+                  <input
+                    type="url"
+                    name="thumbnail"
+                    value={formData.thumbnail}
+                    onChange={handleChange}
+                    placeholder="https://drive.google.com/file/d/..."
+                    className="w-full px-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:border-[#159B70] focus:outline-none text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-3 flex flex-col sm:flex-row items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-sm"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#159B70] to-[#087F5B] hover:from-[#087F5B] hover:to-[#065F46] text-white font-display font-bold text-base shadow-lg flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  <Icon name={submitting ? "Loader2" : "Send"} size={18} className={submitting ? "animate-spin" : ""} />
+                  <span>{submitting ? "Mengirim Karya..." : "Kirim Karya Sekarang"}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
     // KOMPONEN UTAMA: App
     // =========================================================================
     function App() {
@@ -785,6 +914,7 @@
 
       const [activeSection, setActiveSection] = useState("beranda");
       const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [collabModalOpen, setCollabModalOpen] = useState(false);
 
       const featuredScrollRef = useRef(null);
 
@@ -808,7 +938,7 @@
       }, []);
 
       useEffect(() => {
-        const sections = ["beranda", "pilih-kelas", "jelajahi-media", "elemen-pai", "tentang"];
+        const sections = ["beranda", "pilih-kelas", "jelajahi-media", "elemen-pai", "tentang", "kolaborasi"];
         const handleScroll = () => {
           const scrollPos = window.scrollY + 180;
           for (const id of sections) {
@@ -887,7 +1017,8 @@
         { id: "pilih-kelas", label: "Pilih Kelas" },
         { id: "jelajahi-media", label: "Jelajahi Media" },
         { id: "elemen-pai", label: "Elemen PAI" },
-        { id: "tentang", label: "Tentang" }
+        { id: "tentang", label: "Tentang" },
+        { id: "kolaborasi", label: "Kolaborasi" }
       ];
 
       return (
@@ -903,14 +1034,14 @@
                 <MbiPaiLogo logoUrl={identitas.logo} />
               </a>
 
-              <nav className="hidden lg:flex items-center gap-1.5" aria-label="Navigasi Utama">
+              <nav className="hidden lg:flex items-center gap-1" aria-label="Navigasi Utama">
                 {navLinks.map((link) => {
                   const isActive = activeSection === link.id;
                   return (
                     <button
                       key={link.id}
                       onClick={() => scrollToSection(link.id)}
-                      className={`px-4 py-2.5 rounded-2xl font-display font-semibold text-base transition-all ${
+                      className={`px-3.5 py-2.5 rounded-2xl font-display font-semibold text-base transition-all ${
                         isActive
                           ? "bg-[#159B70] text-white shadow-md"
                           : "text-slate-700 hover:bg-[#159B70]/10 hover:text-[#087F5B]"
@@ -962,10 +1093,7 @@
           </header>
 
           {/* SECTION 1 — HERO */}
-          <section
-            id="beranda"
-            className="relative overflow-hidden bg-gradient-to-b from-[#FFF9EA] via-[#F2FBF7] to-white pt-10 pb-16 lg:pt-16 lg:pb-24"
-          >
+          <section id="beranda" className="relative overflow-hidden bg-gradient-to-b from-[#FFF9EA] via-[#F2FBF7] to-white pt-10 pb-16 lg:pt-16 lg:pb-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
                 <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
@@ -1475,7 +1603,40 @@
             </div>
           </section>
 
-          {/* SECTION 8 — FOOTER */}
+          {/* SECTION 8 — KOLABORASI GURU (SEBELUM FOOTER) */}
+          <section id="kolaborasi" className="py-16 lg:py-20 bg-[#FFF9EA] border-t-2 border-[#FFD65A]/40">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="bg-white rounded-[2.5rem] p-8 sm:p-12 shadow-xl border-2 border-[#159B70]/20 text-center space-y-6 relative overflow-hidden">
+                <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-[#159B70] to-[#087F5B] text-white flex items-center justify-center mx-auto shadow-lg">
+                  <Icon name="Users" size={32} />
+                </div>
+
+                <div className="space-y-3 max-w-2xl mx-auto">
+                  <span className="inline-block px-4 py-1.5 rounded-full bg-[#FFD65A]/50 text-[#087F5B] font-extrabold text-xs uppercase tracking-wider">
+                    Ruang Berbagi Guru PAI
+                  </span>
+                  <h2 className="font-display font-bold text-3xl sm:text-4xl text-slate-900">
+                    Punya Media Pembelajaran PAI Kreatif?
+                  </h2>
+                  <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+                    Mari berkolaborasi memperkaya khazanah belajar siswa SD! Kirimkan tautan video pembelajaran, game Wordwall, kuis interaktif, atau LKPD digital karya Bapak/Ibu Guru.
+                  </p>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    onClick={() => setCollabModalOpen(true)}
+                    className="min-h-[56px] px-8 py-4 rounded-2xl bg-gradient-to-r from-[#FF9166] to-[#F97316] hover:from-[#F97316] hover:to-[#EA580C] text-white font-display font-bold text-lg shadow-lg hover:shadow-xl active:scale-[0.98] transition-all inline-flex items-center gap-3"
+                  >
+                    <Icon name="PlusCircle" size={24} />
+                    <span>Kirim Karya Media</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 9 — FOOTER */}
           <footer className="bg-[#087F5B] text-white pt-14 pb-10 relative overflow-hidden mt-auto">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
@@ -1515,6 +1676,13 @@
               </div>
             </div>
           </footer>
+
+          {/* MODAL POP-UP FORM KOLABORASI GURU */}
+          <TeacherCollabModal
+            isOpen={collabModalOpen}
+            onClose={() => setCollabModalOpen(false)}
+            kategoriList={kategoriList}
+          />
         </div>
       );
     }
